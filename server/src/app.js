@@ -10,6 +10,7 @@ import reportRoutes from './routes/reportRoutes.js'
 import profileRoutes from './routes/profileRoutes.js'
 import goalRoutes from './routes/goalRoutes.js'
 import adminRoutes from './routes/adminRoutes.js'
+import taskRoutes from './routes/taskRoutes.js'
 import notificationRoutes from './routes/notificationRoutes.js'
 import { notFound, errorHandler } from './middleware/errors.js'
 import mongoose from 'mongoose'
@@ -65,6 +66,7 @@ app.use('/api/v1/habits', protect, habitRoutes)
 app.use('/api/v1/reports', protect, reportRoutes)
 app.use('/api/v1/profile', protect, profileRoutes)
 app.use('/api/v1/goals', protect, goalRoutes)
+app.use("/api/v1/tasks", protect, taskRoutes)
 app.use('/api/v1/admin', protect, authorize('admin'), adminRoutes)
 
 app.use(notFound)
