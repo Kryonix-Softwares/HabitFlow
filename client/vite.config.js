@@ -16,6 +16,12 @@ export default defineConfig({
       registerType: 'autoUpdate',
       injectRegister: 'script',
 
+      // Enable service worker during local development
+      devOptions: {
+        enabled: true,
+        type: 'module'
+      },
+
       manifest: {
         name: 'HabitFlow',
         short_name: 'HabitFlow',
@@ -49,6 +55,7 @@ export default defineConfig({
   ],
 
   server: {
-    port: 5173
+    port: 5173,
+    host: '0.0.0.0'
   }
 });
